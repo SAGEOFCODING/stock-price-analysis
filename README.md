@@ -1,10 +1,10 @@
 # Indian IT Stock Price Analysis
 ## TCS | Infosys | Wipro — Daily Stock Data (2022–2024)
-**Name:**[Pranav Jain]
-**Roll No:** [35314702024]
-**Date:** [07/05/2026]
-**Topic:** Daily Stock Price Analysis & Visualization
-**Class:** BCA 4th Semester
+- **Name:**[Pranav Jain]
+- **Roll No:** [35314702024]
+- **Date:** [07/05/2026]
+- **Topic:** Daily Stock Price Analysis & Visualization
+- **Class:** BCA 4th Semester
 
 ---
 
