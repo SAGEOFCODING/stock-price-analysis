@@ -1,32 +1,34 @@
 # Indian IT Stock Price Analysis
-## TCS | Infosys | Wipro — Daily Stock Data (2022–2024)
+=======
+## TCS | Infosys | Wipro — Daily Stock Data (Apr 2022 – Mar 2025)
 - **Name:**[Pranav Jain]
-- **Roll No:** [35314702024]
-- **Date:** [07/05/2026]
-- **Topic:** Daily Stock Price Analysis & Visualization
-- **Class:** BCA 4th Semester
+**Roll No:** [35314702024]  
+**Date:** [07/05/2026]  
+**Topic:** Daily Stock Price Analysis & Visualization  
+**Class:** BCA 4th Semester  
+>>>>>>> 6060896 (Initial commit)
 
 ---
 
 ## Project Objective
-Analyze daily stock price movements of three major Indian IT companies — TCS, Infosys, and Wipro — over January 2022 to December 2024. The project computes technical indicators, compares performance, and identifies trends, volatility patterns, and trading signals.
+Analyze daily stock price movements of three major Indian IT companies — TCS, Infosys, and Wipro — over **April 2022 to March 2025**. The project computes technical indicators, compares performance, and identifies trends, volatility patterns, and trading signals.
 
 ---
 
 ## Dataset Description
-- **Source:** Synthetic data generated using Geometric Brownian Motion (GBM), calibrated to realistic NSE price levels
-- **Rows:** 748 trading days per company (2,244 total)
-- **Columns:** Date, Open, High, Low, Close, Volume, Ticker
-- **Time Period:** Jan 2022 – Dec 2024
+- **Source:** Synthetic data generated using Geometric Brownian Motion (GBM), calibrated to realistic NSE price levels  
+- **Rows:** ~740–760 trading days per company (~2,200+ total, depends on holidays)  
+- **Columns:** Date, Open, High, Low, Close, Volume, Ticker  
+- **Time Period:** Apr 2022 – Mar 2025  
 
 ---
 
 ## Key Findings
-- **Infosys** delivered the highest total return (~81%), followed by TCS (+22%) and Wipro (–5%)
-- **Wipro** had the highest risk (annualised volatility ~30%), TCS was the most stable (~23%)
-- Low inter-stock correlation means all three together offer portfolio diversification
-- RSI and Bollinger Band signals provided actionable buy/sell indicators throughout the period
-- Volume spikes were reliable leading indicators of large price moves
+- **Infosys** showed the strongest overall performance during the **Apr 2022 – Mar 2025** period  
+- **Wipro** exhibited higher volatility, while **TCS** remained comparatively stable  
+- Low inter-stock correlation suggests diversification benefits within the IT sector  
+- RSI and Bollinger Bands provided useful signals for identifying short-term opportunities  
+- Volume spikes aligned with significant price movements  
 
 ---
 
@@ -40,12 +42,12 @@ stock_project/
 │   └── all_stocks_combined.csv
 │
 ├── notebooks/
-│   └── Stock_Price_Analysis.ipynb     ← Main analysis notebook
+│   └── Stock_Price_Analysis.ipynb
 │
 ├── scripts/
-│   ├── generate_data.py               ← Synthetic data generator (GBM)
-│   ├── analysis.py                    ← Full analysis + all plots
-│   └── build_notebook.py             ← Notebook builder
+│   ├── generate_data.py
+│   ├── analysis.py
+│   └── build_notebook.py
 │
 ├── output/
 │   └── figures/
@@ -90,7 +92,10 @@ jupyter notebook Stock_Price_Analysis.ipynb
 ```
 pandas, numpy, matplotlib, seaborn, scipy
 ```
-Install: `pip install pandas numpy matplotlib seaborn scipy`
+Install:
+```
+pip install pandas numpy matplotlib seaborn scipy
+```
 
 ---
 
@@ -98,13 +103,13 @@ Install: `pip install pandas numpy matplotlib seaborn scipy`
 
 | # | Plot | Type | Purpose |
 |---|------|------|---------|
-| 1 | Closing Price Trend | Line | Raw price over 3 years |
-| 2 | Normalised Performance | Line | Fair comparison (Base=100) |
-| 3 | Moving Averages | Line (3-panel) | MA-20, MA-50, MA-200 |
-| 4 | Returns Distribution | Histogram+KDE | Statistical return shape |
-| 5 | Rolling Volatility | Line | 20-day risk measure |
-| 6 | Bollinger Bands | Line+Fill | Volatility channel |
-| 7 | Volume Analysis | Bar | Up/down volume pattern |
-| 8 | Correlation | Heatmap+Scatter | Inter-stock relationship |
-| 9 | Monthly Returns Heatmap | Heatmap | Seasonal patterns |
-| 10 | RSI | Line (3-panel) | Overbought/Oversold signals |
+| 1 | Closing Price Trend | Line | Raw price movement |
+| 2 | Normalised Performance | Line | Relative comparison (Base=100) |
+| 3 | Moving Averages | Line | MA-20, MA-50, MA-200 |
+| 4 | Returns Distribution | Histogram + KDE | Distribution of returns |
+| 5 | Rolling Volatility | Line | 20-day volatility |
+| 6 | Bollinger Bands | Line + Fill | Volatility bands |
+| 7 | Volume Analysis | Bar | Volume behaviour |
+| 8 | Correlation | Heatmap | Relationship between stocks |
+| 9 | Monthly Returns Heatmap | Heatmap | Seasonal trends |
+| 10 | RSI | Line | Overbought / Oversold signals |

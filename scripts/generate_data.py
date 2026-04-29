@@ -33,28 +33,34 @@ COMPANIES = {
     },
 }
 
-START = datetime(2022, 1, 3)
-END   = datetime(2024, 12, 31)
+START = datetime(2022, 4, 1)
+END   = datetime(2025, 3, 31)
 
 def business_days(start, end):
     """Return list of weekdays between start and end, excluding major Indian holidays."""
     HOLIDAYS = {
-        # 2022
-        datetime(2022,1,26), datetime(2022,3,18), datetime(2022,4,14),
-        datetime(2022,4,15), datetime(2022,5,3),  datetime(2022,8,9),
-        datetime(2022,8,15), datetime(2022,10,5), datetime(2022,10,26),
+        # 2022 (Apr–Dec)
+        datetime(2022,4,14), datetime(2022,4,15), datetime(2022,5,3),
+        datetime(2022,8,9),  datetime(2022,8,15), datetime(2022,8,31),
+        datetime(2022,10,5), datetime(2022,10,24),datetime(2022,10,26),
         datetime(2022,11,8),
+
         # 2023
         datetime(2023,1,26), datetime(2023,3,7),  datetime(2023,3,30),
-        datetime(2023,4,4),  datetime(2023,4,14), datetime(2023,5,5),
-        datetime(2023,8,15), datetime(2023,10,2), datetime(2023,10,24),
-        datetime(2023,11,27),datetime(2023,12,25),
+        datetime(2023,4,4),  datetime(2023,4,7),  datetime(2023,4,14),
+        datetime(2023,5,1),  datetime(2023,6,29), datetime(2023,8,15),
+        datetime(2023,9,19), datetime(2023,10,2), datetime(2023,10,24),
+        datetime(2023,11,14),datetime(2023,11,27),datetime(2023,12,25),
+
         # 2024
-        datetime(2024,1,22), datetime(2024,1,26), datetime(2024,3,25),
-        datetime(2024,3,29), datetime(2024,4,14), datetime(2024,4,17),
-        datetime(2024,5,23), datetime(2024,6,17), datetime(2024,8,15),
-        datetime(2024,10,2), datetime(2024,10,14),datetime(2024,11,1),
-        datetime(2024,11,15),datetime(2024,12,25),
+        datetime(2024,1,22), datetime(2024,1,26), datetime(2024,3,8),
+        datetime(2024,3,25), datetime(2024,3,29), datetime(2024,4,11),
+        datetime(2024,4,17), datetime(2024,5,1),  datetime(2024,6,17),
+        datetime(2024,7,17), datetime(2024,8,15), datetime(2024,10,2),
+        datetime(2024,11,1), datetime(2024,11,15),datetime(2024,12,25),
+
+        # 2025 (Jan–Mar)
+        datetime(2025,1,26), datetime(2025,2,26), datetime(2025,3,14),
     }
     days = []
     cur = start
@@ -108,18 +114,19 @@ def gbm_ohlcv(start_price, mu, sigma, avg_volume, dates):
 dates = business_days(START, END)
 print(f"Trading days generated: {len(dates)}")
 
-os.makedirs("data", exist_ok=True)
+DATA_DIR = r"C:\Users\Pranav\Desktop\ds project\Stock analysis\data"
+os.makedirs(DATA_DIR, exist_ok=True)
 all_dfs = []
 for ticker, params in COMPANIES.items():
     df = gbm_ohlcv(params["start_price"], params["mu"],
                    params["sigma"], params["avg_volume"], dates)
     df["Ticker"] = ticker
-    df.to_csv(f"data/{ticker}_stock.csv", index=False)
+    df.to_csv(f"{DATA_DIR}/{ticker}_stock.csv", index=False)
     all_dfs.append(df)
     print(f"  {ticker}: ₹{df['Close'].iloc[0]:.2f} → ₹{df['Close'].iloc[-1]:.2f} | {len(df)} rows")
 
 # Combined CSV
 combined = pd.concat(all_dfs, ignore_index=True)
-combined.to_csv("data/all_stocks_combined.csv", index=False)
+combined.to_csv(f"{DATA_DIR}/all_stocks_combined.csv", index=False)
 print(f"\nCombined dataset: {combined.shape[0]} rows × {combined.shape[1]} cols")
 print("Data generation complete ✓")

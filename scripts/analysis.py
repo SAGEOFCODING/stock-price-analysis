@@ -332,9 +332,7 @@ for ax, t in zip(axes, TICKERS):
 plt.tight_layout()
 save("plot_4_returns_distribution.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PLOT 5 — Rolling Volatility (20-day)
-# ─────────────────────────────────────────────────────────────────────────────
 fig, ax = plt.subplots(figsize=(16, 5), facecolor=BG)
 ax.set_facecolor(CARD)
 
@@ -358,9 +356,8 @@ ax.legend(); ax.grid(True, alpha=0.4)
 plt.tight_layout()
 save("plot_5_rolling_volatility.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PLOT 6 — Bollinger Bands (TCS, most price action)
-# ─────────────────────────────────────────────────────────────────────────────
+
 fig, axes = plt.subplots(3, 1, figsize=(16, 13), facecolor=BG, sharex=True)
 fig.suptitle("Bollinger Bands (20-day SMA ± 2σ)",
              fontweight="bold", fontsize=14, y=1.01)
@@ -389,9 +386,9 @@ plt.setp(axes[-1].xaxis.get_majorticklabels(), rotation=30, ha="right")
 plt.tight_layout()
 save("plot_6_bollinger_bands.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
+
 # PLOT 7 — Volume Analysis (bar chart + MA overlay)
-# ─────────────────────────────────────────────────────────────────────────────
+
 fig, axes = plt.subplots(3, 1, figsize=(16, 11), facecolor=BG, sharex=True)
 fig.suptitle("Daily Trading Volume with 20-Day Moving Average",
              fontweight="bold", fontsize=14, y=1.01)
@@ -417,9 +414,7 @@ plt.setp(axes[-1].xaxis.get_majorticklabels(), rotation=30, ha="right")
 plt.tight_layout()
 save("plot_7_volume_analysis.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PLOT 8 — Correlation Heatmap + Scatter Matrix
-# ─────────────────────────────────────────────────────────────────────────────
 fig, axes = plt.subplots(1, 2, figsize=(14, 6), facecolor=BG)
 fig.suptitle("Inter-Stock Correlation Analysis",
              fontweight="bold", fontsize=14)
@@ -457,9 +452,8 @@ ax2.legend(); ax2.grid(True, alpha=0.3)
 plt.tight_layout()
 save("plot_8_correlation.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PLOT 9 — Monthly Average Returns Heatmap
-# ─────────────────────────────────────────────────────────────────────────────
+# 
 fig, ax = plt.subplots(figsize=(14, 5), facecolor=BG)
 ax.set_facecolor(CARD)
 
@@ -485,9 +479,7 @@ ax.set_xlabel("Month"); ax.set_ylabel("")
 plt.tight_layout()
 save("plot_9_monthly_returns_heatmap.png")
 
-# ─────────────────────────────────────────────────────────────────────────────
 # PLOT 10 — RSI (Relative Strength Index)
-# ─────────────────────────────────────────────────────────────────────────────
 fig, axes = plt.subplots(3, 1, figsize=(16, 11), facecolor=BG, sharex=True)
 fig.suptitle("RSI — Relative Strength Index (14-day)",
              fontweight="bold", fontsize=14, y=1.01)
@@ -518,9 +510,8 @@ plt.tight_layout()
 save("plot_10_rsi.png")
 
 
-# ══════════════════════════════════════════════════════════════════════════════
+
 # 6. KEY INSIGHTS & FINDINGS
-# ══════════════════════════════════════════════════════════════════════════════
 section(6, "KEY INSIGHTS & FINDINGS")
 
 for t in TICKERS:
